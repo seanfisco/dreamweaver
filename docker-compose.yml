@@ -1,0 +1,16 @@
+# Dreamweaver — local-only. Docker is NOT run on this host (unavailable);
+# this file documents the intended local deployment.
+services:
+  dreamweaver:
+    build: .
+    container_name: dreamweaver
+    ports:
+      - "127.0.0.1:8006:8006"
+    environment:
+      - DREAMWEAVER_DATA_DIR=/data
+    volumes:
+      - dreamweaver-data:/data
+    networks: []
+    # No external network access: offline-first by design.
+volumes:
+  dreamweaver-data:
